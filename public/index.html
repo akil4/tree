@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Famree — Family Relationship Finder</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Famree</h1>
+        <span id="datasetBadge" class="badge">Loading...</span>
+      </div>
+      <div class="upload-controls">
+        <label id="dropZone" class="upload-btn" tabindex="0">
+          <input id="fileInput" type="file" accept=".csv,.xlsx,.xls" hidden />
+          <span>Upload Excel / CSV</span>
+        </label>
+        <button id="resetBtn" type="button" class="btn-secondary">Reset Sample</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="statusBanner" class="status-banner" hidden></div>
+    <div id="warningBanner" class="status-banner warning" hidden></div>
+
+    <section class="card selector-card">
+      <div class="selector-grid">
+        <div class="field-group">
+          <label for="personAInput">Person 1 (Starting from)</label>
+          <div id="personAContainer" class="autocomplete"></div>
+        </div>
+
+        <button id="swapBtn" type="button" class="swap-btn" title="Swap people" aria-label="Swap people">
+          &#8644;
+        </button>
+
+        <div class="field-group">
+          <label for="personBInput">Person 2 (Target relative)</label>
+          <div id="personBContainer" class="autocomplete"></div>
+        </div>
+
+        <button id="findBtn" type="button" class="btn-primary">Find Relationship</button>
+      </div>
+    </section>
+
+    <section id="resultSection" class="card result-card" hidden>
+      <div class="result-header">
+        <div>
+          <p id="relationContext" class="relation-context"></p>
+          <h2 id="relationLabel" class="relation-label"></h2>
+        </div>
+        <div id="lcaBadge" class="lca-badge" hidden></div>
+      </div>
+
+      <p id="relationDescription" class="relation-description"></p>
+
+      <div class="tree-wrapper">
+        <svg id="treeSvg" class="tree-svg" role="img" aria-label="Focused family relationship tree"></svg>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item"><i class="dot dot-a"></i> Person 1</span>
+        <span class="legend-item"><i class="dot dot-b"></i> Person 2</span>
+        <span class="legend-item"><i class="dot dot-lca"></i> Common Ancestor</span>
+        <span class="legend-item"><i class="dot dot-lineage"></i> Connecting Relative</span>
+        <span class="legend-item"><span class="line-dashed"></span> Partner</span>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

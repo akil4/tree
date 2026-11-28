@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="styles.css">
+        <script src="main.js" defer></script>
+        <title>Tree</title>
+    </head>
+    <body>
+        <header id="header">
+            <h1 id="title">Tree</h1>
+        </header>
+        <main id="main">
+            <section class="controls">
+                <div class="controls__field">
+                    <label for="personA">Person 1</label>
+                    <select id="personA"></select>
+                </div>
+                <button id="swapBtn" type="button" class="controls__btn" title="Swap people">Swap</button>
+                <div class="controls__field">
+                    <label for="personB">Person 2</label>
+                    <select id="personB"></select>
+                </div>
+            </section>
+            <section id="resultCard" class="result">
+                <div class="result__context">
+                    <div>
+                        <p id="contextText" class="context--text"></p>
+                        <h2 id="relationLabel" class="context--label"></h2>
+                    </div>
+                </div>
+                <p id="relationDescription" class="result__description"></p>
+                <div class="result__tree">
+                    <svg id="treeSvg" class="tree--svg" role="img"></svg>
+                </div>
+                <div class="result__legend">
+                    <span><i class="dot dot-a"></i> Person 1</span>
+                    <span><i class="dot dot-b"></i> Person 2</span>
+                    <span><i class="dot dot-lca"></i> Common Ancestor</span>
+                    <span><i class="dot dot-mid"></i> Connecting Relative</span>
+                    <span><span class="dash"></span> Partner</span>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>

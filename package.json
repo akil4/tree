@@ -1,0 +1,10 @@
+{
+  "name": "famree",
+  "version": "1.0.0",
+  "description": "Family relationship finder and focused lineage tree visualizer",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/preview.js",
+    "test": "node --test test/*.test.js"
+  }
+}
